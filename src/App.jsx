@@ -1,11 +1,21 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import TaskForm from './components/TaskForm'
 import TaskList from './components/TaskList'
 import Filters from './components/Filters'
 
 function App() {
-  const [tasks, setTasks] = useState([])
+  const [tasks, setTasks] = useState(() => {
+    try {
+      const savedTasks = localStorage.getItem("tasks")
+      return savedTasks ? JSON.parse(savedTasks) : []
+    } catch {
+      return []
+    }
+  })
+
   const [filter, setFilter] = useState("all")
+  useEffect(() => { localStorage.setItem("tasks", JSON.stringify(tasks)) }, [tasks])
+  
   const addTask = (newTask) => setTasks((prevTasks) => [...prevTasks, newTask])
   const toggleTask = (id) => { setTasks((prevTasks) => prevTasks.map((task) => task.id === id ? { ...task, completed: !task.completed } : task)) }
   const filteredTasks = tasks.filter((task) => {
