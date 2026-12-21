@@ -1,8 +1,14 @@
-function TaskList() {
+import TaskItem from './TaskItem'
+
+function TaskList({ tasks, onToggleTask }) {
     return (
         <div className="card shadow-sm p-3">
             <h2 className="h5 mb-3">Mis tareas</h2>
-            <p className="text-muted mb-0">Aquí aparecerá nuestra lista de tareas.</p>
+            { tasks.length === 0 ? (<p className="text-muted text-center mb-0 py-3">No hay tareas todavía. ¡Añade tu primera tarea!</p>) : (
+                <div className="list-group">
+                    { tasks.map((task) => (<TaskItem key={task.id} task={task} onToggleTask={onToggleTask} />))}
+                </div>
+            )}
         </div>
     )
 }

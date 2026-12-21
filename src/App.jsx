@@ -6,11 +6,10 @@ import Filters from './components/Filters'
 
 function App() {
   const [tasks, setTasks] = useState([])
-  const addTask = (newTask) => {
-    const taskWithId = { ...newTask, id: Date.now() }
-    setTasks([...tasks, taskWithId])
-  }
+  const addTask = (newTask) => setTasks((prevTasks) => [...prevTasks, newTask])
+  const toggleTask = (id) => { setTasks((prevTasks) => prevTasks.map((task) => task.id === id ? { ...task, completed: !task.completed } : task)) }
 
+  const pendingTasks = tasks.filter((task) => !task.completed).length
   return (
     <div className="container py-5">
       <h1 className="text-center mb-2">Gestor de tareas</h1>
@@ -18,10 +17,10 @@ function App() {
       <TaskForm onAddTask={addTask} />
       <div className="d-flex justify-content-between align-items-center mb-3">
         <h2 className="h4 mb-0">Mis tareas</h2>
-        <span className="badge text-bg-primary">Pendientes: {tasks.filter(task => !task.completed).length}</span>
+        <span className="badge text-bg-primary">Pendientes: {pendingTasks}</span>
       </div>
       <Filters />
-      <TaskList />
+      <TaskList tasks={tasks} onToggleTask={toggleTask} />
     </div>
   )
 }
