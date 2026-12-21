@@ -1,4 +1,4 @@
-function TaskItem({ task, onToggleTask }) {
+function TaskItem({ task, onToggleTask, onDeleteTask }) {
     // Elegimos el color según la prioridad
     const priorityColors = { baja: 'success', media: 'warning', alta: 'danger' }
 
@@ -15,8 +15,9 @@ function TaskItem({ task, onToggleTask }) {
                 </div>
             </div>
             <span className={`badge text-bg-${priorityColors[task.priority]}`}>{priorityNames[task.priority]}</span>
+            <button type="button" className="btn btn-outline-danger btn-sm" onClick={() => onDeleteTask(task.id)}>Eliminar</button>
         </div>
     )
 }
 
-export default TaskItem
+    export default TaskItem

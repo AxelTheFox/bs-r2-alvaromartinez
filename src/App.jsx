@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import TaskForm from './components/TaskForm'
 import TaskList from './components/TaskList'
 import Filters from './components/Filters'
+import DeleteModal from './components/DeleteModal'
 
 function App() {
   const [tasks, setTasks] = useState(() => {
@@ -14,10 +15,20 @@ function App() {
   })
 
   const [filter, setFilter] = useState("all")
+  const [taskToDelete, setTaskToDelete] = useState(null)
   useEffect(() => { localStorage.setItem("tasks", JSON.stringify(tasks)) }, [tasks])
-  
+
   const addTask = (newTask) => setTasks((prevTasks) => [...prevTasks, newTask])
   const toggleTask = (id) => { setTasks((prevTasks) => prevTasks.map((task) => task.id === id ? { ...task, completed: !task.completed } : task)) }
+
+  const requestDelete = (id) => setTaskToDelete(id)
+  const confirmDelete = () => {
+    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskToDelete))
+    setTaskToDelete(null)
+  }
+
+  const cancelDelete = () => setTaskToDelete(null)
+  
   const filteredTasks = tasks.filter((task) => {
     if (filter === 'pending') return !task.completed
     if (filter === 'completed') return task.completed
@@ -35,7 +46,8 @@ function App() {
         <span className="badge text-bg-primary">Pendientes: {pendingTasks}</span>
       </div>
       <Filters currentFilter={filter} onFilterChange={setFilter} />
-      <TaskList tasks={filteredTasks} onToggleTask={toggleTask} />
+      <TaskList tasks={filteredTasks} onToggleTask={toggleTask} onDeleteTask={requestDelete} />
+      <DeleteModal show={taskToDelete !== null} onCancel={cancelDelete} onConfirm={confirmDelete} />
     </div>
   )
 }
