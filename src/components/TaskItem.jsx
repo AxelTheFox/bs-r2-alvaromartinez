@@ -15,8 +15,10 @@ function TaskItem({ task, onToggleTask, onDeleteTask, onEditTask }) {
                 </div>
             </div>
             <span className={`badge text-bg-${priorityColors[task.priority]}`}>{priorityNames[task.priority]}</span>
-            <button type="button" className="btn btn-outline-primary btn-sm" onClick={() => onEditTask(task)}>Editar</button>
-            <button type="button" className="btn btn-outline-danger btn-sm" onClick={() => onDeleteTask(task.id)}>Eliminar</button>
+            <div className="d-flex gap-2">
+                <button type="button" className="btn btn-outline-primary btn-sm" onClick={() => onEditTask(task)}>Editar</button>
+                <button type="button" className="btn btn-outline-danger btn-sm" onClick={() => onDeleteTask(task.id)}>Eliminar</button>
+            </div>
         </div>
     )
 }
