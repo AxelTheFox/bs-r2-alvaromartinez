@@ -1,13 +1,18 @@
 import { useState } from 'react'
-
 import TaskForm from './components/TaskForm'
 import TaskList from './components/TaskList'
 import Filters from './components/Filters'
 
 function App() {
   const [tasks, setTasks] = useState([])
+  const [filter, setFilter] = useState("all")
   const addTask = (newTask) => setTasks((prevTasks) => [...prevTasks, newTask])
   const toggleTask = (id) => { setTasks((prevTasks) => prevTasks.map((task) => task.id === id ? { ...task, completed: !task.completed } : task)) }
+  const filteredTasks = tasks.filter((task) => {
+    if (filter === 'pending') return !task.completed
+    if (filter === 'completed') return task.completed
+    return true
+  })
 
   const pendingTasks = tasks.filter((task) => !task.completed).length
   return (
@@ -19,8 +24,8 @@ function App() {
         <h2 className="h4 mb-0">Mis tareas</h2>
         <span className="badge text-bg-primary">Pendientes: {pendingTasks}</span>
       </div>
-      <Filters />
-      <TaskList tasks={tasks} onToggleTask={toggleTask} />
+      <Filters currentFilter={filter} onFilterChange={setFilter} />
+      <TaskList tasks={filteredTasks} onToggleTask={toggleTask} />
     </div>
   )
 }
